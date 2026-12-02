@@ -1151,8 +1151,8 @@ impl ImagePlan {
                     out_x,
                 ));
             }
-            for tile in 0..INDEXED_TILE_COUNT {
-                cache.tile_fingerprints[tile] = self.indexed_tile_fingerprint(current, tile);
+            for (tile, fingerprint) in cache.tile_fingerprints.iter_mut().enumerate() {
+                *fingerprint = self.indexed_tile_fingerprint(current, tile);
             }
             cache.valid = true;
             if let Some((slot, token, dirty_tiles)) = background {
