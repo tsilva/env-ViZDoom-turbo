@@ -98,24 +98,12 @@ jobs:
         working-directory: turbo
         run: uv sync --frozen --all-extras --group release
 
-      - name: Install minimum compatible runtime dependencies
-        working-directory: turbo
-        run: >-
-          uv pip install
-          --python .venv/bin/python
-          --upgrade
-          --resolution lowest-direct
-          --only-binary numpy
-          "gymnasium>=1.2,<2"
-          "numpy>=1.26,<3"
-
-      - name: Show resolved runtime versions
-        working-directory: turbo
-        run: >-
-          .venv/bin/python -c
-          "from importlib.metadata import version;
-          print('gymnasium=' + version('gymnasium'));
-          print('numpy=' + version('numpy'))"
+      - name: Install minimum runtime dependencies
+        uses: tsilva/.github/.github/actions/minimum-gymnasium-numpy@12835a045cc6dbaecb928e9d318f076fdc236a20
+        with:
+          gymnasium: ">=1.2,<2"
+          numpy: ">=1.26,<3"
+          working-directory: turbo
 
       - name: Run environment-contract and release tests
         working-directory: turbo
