@@ -444,12 +444,10 @@ jobs:
           find turbo/publish -type f ! -empty -exec cp {} turbo/release-assets/ \;
 
       - name: Create GitHub release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: >-
-          gh release create "${GITHUB_REF_NAME}"
-          turbo/release-assets/*
-          --repo "${GITHUB_REPOSITORY}"
-          --verify-tag
-          --notes-file "$RUNNER_TEMP/release-notes.md"
-          --title "${GITHUB_REF_NAME}"
+        uses: tsilva/.github/.github/actions/publish-github-package-release@4e9fa1bc4205c082277bb5e5dddf215453463224
+        with:
+          tag: ${{ github.ref_name }}
+          asset-directory: turbo/release-assets
+          notes-file: ${{ runner.temp }}/release-notes.md
+          require-existing-tag: 'true'
+          require-sdist: 'false'
