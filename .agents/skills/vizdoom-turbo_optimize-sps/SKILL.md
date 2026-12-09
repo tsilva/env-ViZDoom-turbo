@@ -1,6 +1,6 @@
 ---
-name: optimize-sps
-description: Iteratively optimize env-ViZDoom-turbo environment SPS to a user-specified multiplier using Goal Mode, TurboBench evidence bundles, exact parity gates, component profiling, and packaging validation. Use when asked to pursue another throughput multiplier, optimize the immutable TurboBench vizdoom/basic-v1 profile, invoke $optimize-sps, or continue SPS performance work until a measured target or defensible upper bound is reached.
+name: vizdoom-turbo_optimize-sps
+description: Iteratively optimize env-ViZDoom-turbo environment SPS to a user-specified multiplier using Goal Mode, TurboBench evidence bundles, exact parity gates, component profiling, and packaging validation. Use when asked to pursue another throughput multiplier, optimize the immutable TurboBench vizdoom/basic-v1 profile, invoke $vizdoom-turbo_optimize-sps, or continue SPS performance work until a measured target or defensible upper bound is reached.
 ---
 
 # Optimize env-ViZDoom-turbo SPS
@@ -13,8 +13,8 @@ inference. Treat measurement integrity and exact behavior as hard constraints.
 Require a numeric target multiplier greater than `1.0`, such as:
 
 ```text
-$optimize-sps 1.5x
-$optimize-sps target=2
+$vizdoom-turbo_optimize-sps 1.5x
+$vizdoom-turbo_optimize-sps target=2
 ```
 
 Interpret the target relative to the frozen control measured at the beginning of
@@ -43,8 +43,9 @@ supplies another profile. Never silently weaken a setting to obtain the target.
 ## Establish repository context
 
 1. Read and follow the applicable `AGENTS.md`.
-2. Use `$specs-author` and read the complete root `SPECS.md`. If the skill is
-   unavailable, state that and read `SPECS.md` directly.
+2. Use `$private-skills_specs-author` to consult root `SPECS.md`, reusing unchanged contents
+   within the ongoing task. If the skill is unavailable, state that and consult
+   `SPECS.md` directly under the repository's specification policy.
 3. Inspect the dirty worktree before changing anything. Attribute every existing
    change and preserve user or unrelated work.
 4. Inspect the TurboBench profile and provider contract, repository-local contract
@@ -246,6 +247,6 @@ Report:
 - wheel contents and clean-install packaging status
 - any residual risks
 
-Before finishing, recheck `SPECS.md` and the full conversation for changed
-stakeholder intent. Do not commit, push, tag, or release unless the user
+Before finishing, apply the shared `$private-skills_specs-author` closing intent check,
+reusing unchanged requirements. Do not commit, push, tag, or release unless the user
 explicitly requests it.

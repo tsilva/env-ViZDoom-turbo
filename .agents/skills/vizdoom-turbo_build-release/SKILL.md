@@ -1,18 +1,18 @@
 ---
-name: build-release
-description: Launch and monitor an env-vizdoom-turbo release. Use when the user asks to build, tag, publish, or cut a PyPI release; requests a specific version; invokes /build-release; or asks whether an env-vizdoom-turbo release is live.
+name: vizdoom-turbo_build-release
+description: Launch and monitor an env-vizdoom-turbo release. Use when the user asks to build, tag, publish, or cut a PyPI release; requests a specific version; invokes /vizdoom-turbo_build-release; or asks whether an env-vizdoom-turbo release is live.
 ---
 
 # Build Release
 
-Read and apply the shared `$release-workflow` skill at
-`/Users/tsilva/.codex/skills/release-workflow/SKILL.md` before execution.
-It owns common preflight, publication safeguards, `$push` integration,
+Read and apply the shared `$private-skills_release-workflow` skill at
+`/Users/tsilva/.agents/skills/private-skills/private-skills_release-workflow/SKILL.md` before execution.
+It owns common preflight, publication safeguards, `$private-skills_push` integration,
 workflow monitoring, verification, and reporting. The rules below are this
 project's adapter; they retain its invocation default and required gates.
 If the shared skill is unavailable, stop and report the missing dependency.
 
-A bare `$build-release` or `/build-release` invocation requests the full
+A bare `$vizdoom-turbo_build-release` or `/vizdoom-turbo_build-release` invocation requests the full
 publication flow. Explicitly local, dry-run, or inspection requests must not
 launch `turbo/scripts/release.py`, which commits, tags, and pushes.
 
