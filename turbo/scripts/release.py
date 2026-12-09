@@ -13,7 +13,7 @@ from pathlib import Path
 
 PACKAGE_ROOT = Path(__file__).resolve().parents[1]
 REPO_ROOT = PACKAGE_ROOT.parent
-RELEASE_HELPER = REPO_ROOT / ".codex" / "skills" / "build-release" / "scripts" / "release_build.py"
+RELEASE_HELPER = REPO_ROOT / ".agents" / "skills" / "vizdoom-turbo_build-release" / "scripts" / "release_build.py"
 STAGE_VIZDOOM_CORE = PACKAGE_ROOT / "scripts" / "stage_vizdoom_core.py"
 PYTHON = Path(sys.executable)
 RELEASE_FILES = (

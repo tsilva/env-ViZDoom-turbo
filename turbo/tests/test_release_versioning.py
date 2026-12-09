@@ -29,7 +29,7 @@ def release_script() -> ModuleType:
 def release_build() -> ModuleType:
     return load_module(
         "env_vizdoom_turbo_release_build",
-        REPO_ROOT / ".codex/skills/build-release/scripts/release_build.py",
+        REPO_ROOT / ".agents/skills/vizdoom-turbo_build-release/scripts/release_build.py",
     )
 
 
@@ -117,9 +117,9 @@ def test_macos_wheel_repair_accepts_delocates_distribution_derived_layout(
 
     helper = (
         REPO_ROOT
-        / ".codex"
+        / ".agents"
         / "skills"
-        / "build-release"
+        / "vizdoom-turbo_build-release"
         / "scripts"
         / "release_build.py"
     ).read_text(encoding="utf-8")

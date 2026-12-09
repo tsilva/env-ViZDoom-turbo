@@ -95,14 +95,14 @@ jobs:
       - name: Check release metadata
         working-directory: turbo
         run: >-
-          uv run python ../.codex/skills/build-release/scripts/release_build.py
+          uv run python ../.agents/skills/vizdoom-turbo_build-release/scripts/release_build.py
           check-version --version "${{ steps.version.outputs.version }}"
 
       - name: Check PyPI version is unused
         if: github.event_name == 'push' && github.ref_type == 'tag'
         working-directory: turbo
         run: >-
-          uv run python ../.codex/skills/build-release/scripts/release_build.py
+          uv run python ../.agents/skills/vizdoom-turbo_build-release/scripts/release_build.py
           check-pypi --version "${{ steps.version.outputs.version }}"
 
       - name: Run source checks
@@ -188,7 +188,7 @@ jobs:
       - name: Build wheel
         working-directory: turbo
         run: >-
-          uv run python ../.codex/skills/build-release/scripts/release_build.py
+          uv run python ../.agents/skills/vizdoom-turbo_build-release/scripts/release_build.py
           build-platform
           --platform "${{ matrix.platform }}"
           --version "${{ needs.validate.outputs.version }}"
@@ -196,7 +196,7 @@ jobs:
       - name: Smoke wheel
         working-directory: turbo
         run: >-
-          uv run python ../.codex/skills/build-release/scripts/release_build.py
+          uv run python ../.agents/skills/vizdoom-turbo_build-release/scripts/release_build.py
           smoke-wheel
           "wheelhouse-v${{ needs.validate.outputs.version }}-${{ matrix.platform }}"
           --version "${{ needs.validate.outputs.version }}"
@@ -358,7 +358,7 @@ jobs:
           set -euo pipefail
           mkdir -p dist
           cp wheelhouse/*.whl dist/
-          uv run python ../.codex/skills/build-release/scripts/release_build.py \
+          uv run python ../.agents/skills/vizdoom-turbo_build-release/scripts/release_build.py \
             final-check --version "${{ needs.validate.outputs.version }}" \
             wheelhouse/*.whl
           uv run twine check dist/*
@@ -427,7 +427,7 @@ jobs:
       - name: Generate release notes from committed changes
         shell: bash
         run: |
-          python3 .codex/skills/build-release/scripts/release_notes.py \
+          python3 .agents/skills/vizdoom-turbo_build-release/scripts/release_notes.py \
             --version "${GITHUB_REF_NAME#env-vizdoom-turbo-v}" --tag-prefix "env-vizdoom-turbo-v" \
             --ref "$GITHUB_SHA" > "$RUNNER_TEMP/release-notes.md"
       - name: Download audited distributions

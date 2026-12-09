@@ -51,7 +51,7 @@ Homepage = "https://github.com/tsilva/env-ViZDoom-turbo"
 Documentation = "https://github.com/tsilva/env-ViZDoom-turbo/tree/turbo#readme"
 Repository = "https://github.com/tsilva/env-ViZDoom-turbo.git"
 Issues = "https://github.com/tsilva/env-ViZDoom-turbo/issues"
-Changelog = "https://github.com/tsilva/env-ViZDoom-turbo/blob/turbo/CHANGES.md"
+Changelog = "https://github.com/tsilva/env-ViZDoom-turbo/releases"
 
 [project.optional-dependencies]
 dev = [

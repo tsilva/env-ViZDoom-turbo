@@ -2,7 +2,7 @@
 
 ```{eval-rst}
 .. changelog::
-    :github: https://github.com/Farama-Foundation/ViZDoom/releases
-    :pypi: https://pypi.org/project/vizdoom/
+    :github: https://github.com/tsilva/env-ViZDoom-turbo/releases
+    :pypi: https://pypi.org/project/env-vizdoom-turbo/
     :changelog-url:
 ```

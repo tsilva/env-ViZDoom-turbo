@@ -131,3 +131,5 @@ turbo/wheelhouse-v*/
 
 # Preserve image-generation sources locally; ship only reviewed package assets.
 turbo/scenarios/**/source_assets/**/*.png
+/INBOX.md
+/.local/repo-inbox/
