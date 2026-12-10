@@ -73,7 +73,6 @@ Install [TurboBench 1.0.0](https://pypi.org/project/turbobench-cli/1.0.0/):
 
 ```text
 uv tool install \
-  --exclude-newer-package turbobench-cli=2026-08-12T00:00:00Z \
   turbobench-cli==1.0.0
 ```
 
