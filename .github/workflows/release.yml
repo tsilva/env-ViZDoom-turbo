@@ -248,7 +248,7 @@ jobs:
           version: "0.11.13"
 
       - name: Download canonical wheel
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: release-wheel-v${{ needs.validate.outputs.version }}-macos-arm64
           path: candidate
@@ -338,14 +338,14 @@ jobs:
         run: uv sync --frozen --all-extras --group release
 
       - name: Download wheels
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: release-wheel-v${{ needs.validate.outputs.version }}-*
           path: turbo/wheelhouse
           merge-multiple: true
 
       - name: Download parity receipt
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: parity-receipt-v${{ needs.validate.outputs.version }}
           path: turbo/parity-receipt
@@ -397,7 +397,7 @@ jobs:
       id-token: write
     steps:
       - name: Download audited distributions
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: release-v${{ needs.validate.outputs.version }}
           path: turbo/publish
@@ -430,7 +430,7 @@ jobs:
             --version "${GITHUB_REF_NAME#env-vizdoom-turbo-v}" --tag-prefix "env-vizdoom-turbo-v" \
             --ref "$GITHUB_SHA" > "$RUNNER_TEMP/release-notes.md"
       - name: Download audited distributions
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: release-v${{ needs.validate.outputs.version }}
           path: turbo/publish
