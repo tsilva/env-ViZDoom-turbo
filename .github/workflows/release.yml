@@ -443,7 +443,7 @@ jobs:
           find turbo/publish -type f ! -empty -exec cp {} turbo/release-assets/ \;
 
       - name: Create GitHub release
-        uses: tsilva/.github/.github/actions/publish-github-package-release@4e9fa1bc4205c082277bb5e5dddf215453463224
+        uses: tsilva/.github/.github/actions/publish-github-package-release@2317c4214dd7b572d669dd4bcdf747e919f5001d
         with:
           tag: ${{ github.ref_name }}
           asset-directory: turbo/release-assets
