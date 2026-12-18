@@ -29,6 +29,12 @@ env:
   HOMEBREW_NO_INSTALL_CLEANUP: 1
   DYLD_LIBRARY_PATH: "/opt/homebrew/opt/openal-soft/lib:/usr/local/opt/openal-soft/lib"
 
+concurrency:
+  group: >-
+    build-and-test-${{ github.event_name }}-${{ github.event_name == 'pull_request' &&
+    github.run_attempt == 1 && github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' && github.run_attempt == 1 }}
+
 jobs:
   build_and_test:
     name: Build and test on ${{ matrix.os }} with Python ${{ matrix.python-version }}
