@@ -6,6 +6,13 @@
   <!-- repo-tagline:end -->
 </p>
 
+<p align="center">
+  <a href="https://github.com/tsilva/env-ViZDoom-turbo/actions/workflows/turbo-ci.yml?query=branch%3Aturbo"><img src="https://img.shields.io/github/actions/workflow/status/tsilva/env-ViZDoom-turbo/turbo-ci.yml?branch=turbo&amp;label=CI" alt="CI workflow status on turbo" /></a>
+  <a href="https://pypi.org/project/env-vizdoom-turbo/"><img src="https://img.shields.io/pypi/v/env-vizdoom-turbo?label=PyPI" alt="Latest env-vizdoom-turbo version on PyPI" /></a>
+  <a href="https://github.com/tsilva/env-ViZDoom-turbo/blob/turbo/turbo/pyproject.toml"><img src="https://img.shields.io/badge/Python%20%28PyPI%29-3.14-blue" alt="Published wheels require Python 3.14" /></a>
+  <a href="https://github.com/tsilva/env-ViZDoom-turbo/blob/turbo/turbo/LICENSE"><img src="https://img.shields.io/badge/Turbo-MIT-blue" alt="MIT license for turbo additions" /></a>
+</p>
+
 env-ViZDoom-turbo is a Gymnasium vector environment for running independent
 ViZDoom games in parallel. Use it for batched reinforcement-learning
 experiments with native stepping and configurable observation preprocessing.
